@@ -1,0 +1,2 @@
+# Single dependency source: pyproject.toml. Run from the project directory.
+-e .[dev]

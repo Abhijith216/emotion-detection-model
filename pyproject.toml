@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fer"
+version = "1.1.0"
+description = "Facial emotion recognition on FER-2013: training, evaluation and real-time webcam inference."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6,<3",
+    "torchvision>=0.21,<1",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+onnx = ["onnx>=1.16", "onnxscript>=0.1", "onnxruntime>=1.17"]
+
+[project.scripts]
+fer-train = "fer.train:main"
+fer-eval = "fer.evaluate:main"
+fer-realtime = "fer.realtime:main"
+fer-export-onnx = "fer.export_onnx:main"
+fer-audit = "fer.audit:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
