@@ -65,3 +65,11 @@ python -m pytest
 ```
 
 The project stores generated datasets, checkpoints, videos, logs, and run artifacts outside version control. Emotion labels are model predictions, not reliable measurements of a person's internal emotional state; use the system with consent and avoid high-impact decisions.
+
+## Verified trained checkpoint
+
+The CPU evaluation of the local best.pt on 7,178 FER-2013 test images achieved **59.22% accuracy** and **0.5239 macro F1** without test-time augmentation. See [per-class metrics and checkpoint checksum](reports/fer2013-test.json). The weights and dataset are excluded from Git. A fresh training run can produce different weights.
+
+```sh
+fer-eval --checkpoint runs/fer2013/best.pt --data-dir data --device cpu --num-workers 0 --output-dir runs/verification
+```
